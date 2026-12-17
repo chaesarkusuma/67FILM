@@ -24,11 +24,15 @@ class Upcoming {
   });
 
   factory Upcoming.fromJson(Map<String, dynamic> json) => Upcoming(
-    dates: Dates.fromJson(json["dates"]),
-    page: json["page"],
-    results: List<Result>.from(json["results"].map((x) => Result.fromJson(x))),
-    totalPages: json["total_pages"],
-    totalResults: json["total_results"],
+    dates: json["dates"] != null
+        ? Dates.fromJson(json["dates"])
+        : Dates(maximum: DateTime.now(), minimum: DateTime.now()),
+    page: json["page"] ?? 1,
+    results: List<Result>.from(
+      (json["results"] ?? []).map((x) => Result.fromJson(x)),
+    ),
+    totalPages: json["total_pages"] ?? 1,
+    totalResults: json["total_results"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -96,21 +100,25 @@ class Result {
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
-    adult: json["adult"],
-    backdropPath: json["backdrop_path"],
-    genreIds: List<int>.from(json["genre_ids"].map((x) => x)),
-    id: json["id"],
-    title: json["title"],
-    originalLanguage: originalLanguageValues.map[json["original_language"]]!,
-    originalTitle: json["original_title"],
-    overview: json["overview"],
-    popularity: json["popularity"]?.toDouble(),
-    posterPath: json["poster_path"],
-    releaseDate: DateTime.parse(json["release_date"]),
-    softcore: json["softcore"],
-    video: json["video"],
-    voteAverage: json["vote_average"]?.toDouble(),
-    voteCount: json["vote_count"],
+    adult: json["adult"] ?? false,
+    backdropPath: json["backdrop_path"] ?? '',
+    genreIds: List<int>.from((json["genre_ids"] ?? []).map((x) => x as int)),
+    id: json["id"] ?? 0,
+    title: json["title"] ?? '',
+    originalLanguage:
+        originalLanguageValues.map[json["original_language"]] ??
+        OriginalLanguage.EN,
+    originalTitle: json["original_title"] ?? '',
+    overview: json["overview"] ?? '',
+    popularity: (json["popularity"] as num?)?.toDouble() ?? 0.0,
+    posterPath: json["poster_path"] ?? '',
+    releaseDate:
+        DateTime.tryParse(json["release_date"]?.toString() ?? '') ??
+        DateTime(1970),
+    softcore: json["softcore"] ?? false,
+    video: json["video"] ?? false,
+    voteAverage: (json["vote_average"] as num?)?.toDouble() ?? 0.0,
+    voteCount: json["vote_count"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {

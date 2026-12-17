@@ -18,8 +18,10 @@ class MovieVideos {
   });
 
   factory MovieVideos.fromJson(Map<String, dynamic> json) => MovieVideos(
-    id: json["id"],
-    results: List<Result>.from(json["results"].map((x) => Result.fromJson(x))),
+    id: json["id"] ?? 0,
+    results: List<Result>.from(
+      (json["results"] ?? []).map((x) => Result.fromJson(x)),
+    ),
   );
 
   Map<String, dynamic> toJson() => {
@@ -54,16 +56,18 @@ class Result {
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
-    iso6391: iso6391Values.map[json["iso_639_1"]]!,
-    iso31661: iso31661Values.map[json["iso_3166_1"]]!,
-    name: json["name"],
-    key: json["key"],
-    site: siteValues.map[json["site"]]!,
-    size: json["size"],
-    type: typeValues.map[json["type"]]!,
-    official: json["official"],
-    id: json["id"],
-    publishedAt: DateTime.parse(json["published_at"]),
+    iso6391: iso6391Values.map[json["iso_639_1"]] ?? Iso6391.EN,
+    iso31661: iso31661Values.map[json["iso_3166_1"]] ?? Iso31661.US,
+    name: json["name"] ?? '',
+    key: json["key"] ?? '',
+    site: siteValues.map[json["site"]] ?? Site.YOU_TUBE,
+    size: json["size"] ?? 1080,
+    type: typeValues.map[json["type"]] ?? Type.OTHER,
+    official: json["official"] ?? false,
+    id: json["id"]?.toString() ?? '',
+    publishedAt:
+        DateTime.tryParse(json["published_at"]?.toString() ?? '') ??
+        DateTime.now(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -107,12 +111,17 @@ final siteValues = EnumValues({
 enum Type {
   BEHIND_THE_SCENES,
   CLIP,
+  FEATURETTE,
+  OTHER,
+  TEASER,
   TRAILER
 }
 
 final typeValues = EnumValues({
   "Behind the Scenes": Type.BEHIND_THE_SCENES,
   "Clip": Type.CLIP,
+  "Featurette": Type.FEATURETTE,
+  "Teaser": Type.TEASER,
   "Trailer": Type.TRAILER
 });
 

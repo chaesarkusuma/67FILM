@@ -11,7 +11,7 @@ String moviesDetailsToJson(MoviesDetails data) => json.encode(data.toJson());
 class MoviesDetails {
   final bool adult;
   final String backdropPath;
-  final BelongsToCollection belongsToCollection;
+  final BelongsToCollection? belongsToCollection;
   final int budget;
   final List<Genre> genres;
   final String homepage;
@@ -68,39 +68,57 @@ class MoviesDetails {
   });
 
   factory MoviesDetails.fromJson(Map<String, dynamic> json) => MoviesDetails(
-    adult: json["adult"],
-    backdropPath: json["backdrop_path"],
-    belongsToCollection: BelongsToCollection.fromJson(json["belongs_to_collection"]),
-    budget: json["budget"],
-    genres: List<Genre>.from(json["genres"].map((x) => Genre.fromJson(x))),
-    homepage: json["homepage"],
-    id: json["id"],
-    imdbId: json["imdb_id"],
-    originCountry: List<String>.from(json["origin_country"].map((x) => x)),
-    originalLanguage: json["original_language"],
-    originalTitle: json["original_title"],
-    overview: json["overview"],
-    popularity: json["popularity"]?.toDouble(),
-    posterPath: json["poster_path"],
-    productionCompanies: List<ProductionCompany>.from(json["production_companies"].map((x) => ProductionCompany.fromJson(x))),
-    productionCountries: List<ProductionCountry>.from(json["production_countries"].map((x) => ProductionCountry.fromJson(x))),
-    releaseDate: DateTime.parse(json["release_date"]),
-    revenue: json["revenue"],
-    runtime: json["runtime"],
-    softcore: json["softcore"],
-    spokenLanguages: List<SpokenLanguage>.from(json["spoken_languages"].map((x) => SpokenLanguage.fromJson(x))),
-    status: json["status"],
-    tagline: json["tagline"],
-    title: json["title"],
-    video: json["video"],
-    voteAverage: json["vote_average"]?.toDouble(),
-    voteCount: json["vote_count"],
+    adult: json["adult"] ?? false,
+    backdropPath: json["backdrop_path"] ?? '',
+    belongsToCollection: json["belongs_to_collection"] != null
+        ? BelongsToCollection.fromJson(json["belongs_to_collection"])
+        : null,
+    budget: json["budget"] ?? 0,
+    genres: List<Genre>.from(
+      (json["genres"] ?? []).map((x) => Genre.fromJson(x)),
+    ),
+    homepage: json["homepage"] ?? '',
+    id: json["id"] ?? 0,
+    imdbId: json["imdb_id"] ?? '',
+    originCountry: List<String>.from(
+      (json["origin_country"] ?? []).map((x) => x.toString()),
+    ),
+    originalLanguage: json["original_language"] ?? 'en',
+    originalTitle: json["original_title"] ?? '',
+    overview: json["overview"] ?? '',
+    popularity: (json["popularity"] as num?)?.toDouble() ?? 0.0,
+    posterPath: json["poster_path"] ?? '',
+    productionCompanies: List<ProductionCompany>.from(
+      (json["production_companies"] ?? []).map(
+        (x) => ProductionCompany.fromJson(x),
+      ),
+    ),
+    productionCountries: List<ProductionCountry>.from(
+      (json["production_countries"] ?? []).map(
+        (x) => ProductionCountry.fromJson(x),
+      ),
+    ),
+    releaseDate:
+        DateTime.tryParse(json["release_date"]?.toString() ?? '') ??
+        DateTime(1970),
+    revenue: json["revenue"] ?? 0,
+    runtime: json["runtime"] ?? 0,
+    softcore: json["softcore"] ?? false,
+    spokenLanguages: List<SpokenLanguage>.from(
+      (json["spoken_languages"] ?? []).map((x) => SpokenLanguage.fromJson(x)),
+    ),
+    status: json["status"] ?? '',
+    tagline: json["tagline"] ?? '',
+    title: json["title"] ?? '',
+    video: json["video"] ?? false,
+    voteAverage: (json["vote_average"] as num?)?.toDouble() ?? 0.0,
+    voteCount: json["vote_count"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
     "adult": adult,
     "backdrop_path": backdropPath,
-    "belongs_to_collection": belongsToCollection.toJson(),
+    "belongs_to_collection": belongsToCollection?.toJson(),
     "budget": budget,
     "genres": List<dynamic>.from(genres.map((x) => x.toJson())),
     "homepage": homepage,
@@ -142,9 +160,9 @@ class BelongsToCollection {
   });
 
   factory BelongsToCollection.fromJson(Map<String, dynamic> json) => BelongsToCollection(
-    id: json["id"],
-    name: json["name"],
-    posterPath: json["poster_path"],
+    id: json["id"] ?? 0,
+    name: json["name"] ?? '',
+    posterPath: json["poster_path"] ?? '',
     backdropPath: json["backdrop_path"],
   );
 
@@ -190,10 +208,10 @@ class ProductionCompany {
   });
 
   factory ProductionCompany.fromJson(Map<String, dynamic> json) => ProductionCompany(
-    id: json["id"],
-    logoPath: json["logo_path"],
-    name: json["name"],
-    originCountry: json["origin_country"],
+    id: json["id"] ?? 0,
+    logoPath: json["logo_path"] ?? '',
+    name: json["name"] ?? '',
+    originCountry: json["origin_country"] ?? '',
   );
 
   Map<String, dynamic> toJson() => {
